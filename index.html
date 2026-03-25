@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Emotional Story</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body, html{width:100%;height:100%;overflow:hidden;font-family:'Poppins',sans-serif;background:black;color:white;}
+.bg{
+  position:fixed; top:0; left:0; width:100%; height:100%; background-size:cover; background-position:center;
+  transition: opacity 2s ease-in-out; opacity:0; filter:brightness(0.6); z-index:1;
+}
+.container{
+  position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
+  width:90%; max-width:700px; text-align:center; z-index:5;
+}
+#line{
+  font-size:clamp(22px,5vw,28px); line-height:1.6;
+  font-family:'Great Vibes', cursive; color:white; text-shadow: 2px 2px 8px rgba(0,0,0,0.6);
+  background: rgba(0,0,0,0.35); padding: 15px 20px; border-radius:15px;
+}
+button{
+  padding:12px 28px; border:none; border-radius:25px; background:white; color:black; font-size:16px; cursor:pointer; margin-top:20px;
+  z-index:5;
+}
+.hidden{display:none;}
+</style>
+</head>
+<body>
+
+<div id="bg1" class="bg"></div>
+<div id="bg2" class="bg"></div>
+
+<!-- Example audio links (replace with your own direct .mp3 links) -->
+<audio id="voice" src="audio.mp3"></audio>
+<audio id="music" src="music.mp3" loop></audio>
+
+<!-- Start screen -->
+<div class="container" id="start">
+  <h2>Hoii my lovely parvati</h2>
+  <p>Tap once and just listen what I wanted to say</p>
+  <button onclick="startStory()">Start</button>
+</div>
+
+<!-- Story screen -->
+<div class="container hidden" id="story">
+  <div id="line"></div>
+</div>
+
+<script>
+let images=[
+  "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1350&q=80",
+  "https://images.unsplash.com/photo-1493246507139-91e8fad9978e?auto=format&fit=crop&w=1350&q=80",
+  "https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?auto=format&fit=crop&w=1350&q=80"
+];
+
+// Background fade logic
+let bg1=document.getElementById("bg1");
+let bg2=document.getElementById("bg2");
+let bgIndex=1;
+let fadeToggle=false;
+bg1.style.backgroundImage=`url(${images[0]})`;
+bg1.style.opacity=1;
+
+function changeBg(){
+  let nextImg = images[bgIndex];
+  if(!fadeToggle){
+    bg2.style.backgroundImage=`url(${nextImg})`;
+    bg2.style.opacity=1;
+    bg1.style.opacity=0;
+  }else{
+    bg1.style.backgroundImage=`url(${nextImg})`;
+    bg1.style.opacity=1;
+    bg2.style.opacity=0;
+  }
+  fadeToggle = !fadeToggle;
+  bgIndex = (bgIndex+1)%images.length;
+}
+setInterval(changeBg,8000); // background changes every 8s
+
+// Story lines
+let lines=[
+"Hii babayy it is me, just wanted to say hi to you ",
+"I have been thinking about us a lot these days like properly thinking not just randomly Every little thing keeps coming back.",
+"And honestly there are so many memories that just keep replaying in my head moments I can not seem to forget.",
+"I still remember how we did not even know each other properly at first same class same place but we were just strangers.",
+"And then slowly we started talking first in groups then randomly then long calls that lasted forever.",
+"And somehow you became such an important part of my day without me even realizing it You were just always there.”",
+"Those small moments sitting together joking around sometimes even getting scolded but it all felt so sweet.",
+"Which tbh was the most beautiful one  I do not think I will ever forget it.",
+"And those random conversations that made no sense at all, but somehow still felt perfect in every way.",
+"It is crazy how something so simple turned into something so important  I never expected it.",
+"And then somewhere in between all that I started liking you It was not sudden it was natural.",
+"Not suddenly not dramatically just slowly quietly in a way that I could not ignore.",
+"You became my comfort the person I could just be myself with  No pretending, just us.",
+"Even now when I think about you it is not just about everything that went wrong.",
+"It is also about everything that felt right the laughs the talks the way you cared.  Every little thing.",
+"But yes I know I messed up too I know I hurt you sometimes and I regret that deeply.",
+"And that iss honestly the part I wish I could go back and fix if only I could.",
+"Because you did not deserve that version of me you deserved better always.",
+"But even after all that you stayed You gave me hope when I didn’t deserve it.",
+"You gave me one last chance hmmm and I can not tell you how much that means.",
+"And I do not think you even realize how much that means to me it is everything.",
+"I know sometimes I get angry or I irritate you so much during last few days",
+"Sometimes I could not talk to you and you had to wait for long.",
+"But I am not just saying it I amm actually trying to change trying to be better Really.",
+"And with you it is never felt temporary. Every moment feels real every feeling true.",
+"Even when we fight even when things get messy it is still you I come back to every single time. ",
+"I really really love you so much my babay more than words can ever say.",
+"You in my life is the biggest blessing that I could ever imagine honestly.",
+"And I am grateful for it every single day every little moment.",
+"I I love you my Parvati more than anything else in this world.",
+];
+
+function startStory(){
+  document.getElementById("start").classList.add("hidden");
+  document.getElementById("story").classList.remove("hidden");
+
+  // Play both audios
+  let audio=document.getElementById("voice");
+  let music=document.getElementById("music");
+  audio.play().catch(()=>{});
+  music.play().catch(()=>{});
+
+  let box=document.getElementById("line");
+  let index=0;
+
+  function showLine(){
+    if(index>=lines.length) return;
+    box.innerText=lines[index]; // set text directly
+    index++;
+    setTimeout(showLine,10000); // change every 10s
+  }
+
+  showLine();
+}
+</script>
+
+</body>
+</html>
